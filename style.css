@@ -1,7 +1,7 @@
 :root {
     /* Color Palette */
-    --clr-primary: #116dff;
-    --clr-primary-dark: #0a52cc;
+    --clr-primary: #475569;
+    --clr-primary-dark: #2c3e50;
     --clr-accent: #7c8399;
     --clr-dark: #0f172a;
     --clr-text: #334155;
@@ -184,9 +184,18 @@ ul {
 }
 
 .logo img {
-    height: 40px;
-    width: auto;
-    object-fit: contain;
+    height: 56px;
+    width: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
 }
 
 .nav-links {
@@ -287,7 +296,7 @@ ul {
 .icon-wrapper {
     width: 60px;
     height: 60px;
-    background-color: rgba(17, 109, 255, 0.1);
+    background-color: rgba(71, 85, 105, 0.1);
     color: var(--clr-primary);
     border-radius: 50%;
     display: flex;
@@ -403,12 +412,20 @@ ul {
 }
 
 .footer-logo {
-    height: 45px;
-    width: auto;
-    margin-bottom: 1rem;
-    background-color: white; /* added to ensure contrast if logo is dark */
-    padding: 0.25rem;
-    border-radius: var(--radius);
+    height: 68px;
+    width: 68px;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-logo:hover {
+    transform: scale(1.06);
+    border-color: rgba(255, 255, 255, 0.6);
 }
 
 .footer-brand p {
@@ -447,7 +464,7 @@ ul {
     font-weight: 700;
     letter-spacing: 1.5px;
     color: var(--clr-primary);
-    background: rgba(17, 109, 255, 0.08);
+    background: rgba(71, 85, 105, 0.08);
     padding: 0.35rem 0.85rem;
     border-radius: 50px;
     margin-bottom: 0.75rem;
@@ -683,43 +700,343 @@ ul {
     }
 }
 
-/* Gallery Section */
+/* Project Gallery Section */
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
 }
 
-.gallery-item {
+.project-card {
+    position: relative;
     border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    aspect-ratio: 1;
-    position: relative;
     cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    background: var(--clr-dark);
 }
 
-.gallery-item img {
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.project-card-img-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+}
+
+.project-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.gallery-item:hover img {
+.project-card:hover img {
     transform: scale(1.08);
 }
 
-/* Video Banner */
+.project-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.45) 45%, rgba(15, 23, 42, 0.95) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+    transition: background 0.3s ease;
+}
+
+.project-card:hover .project-card-overlay {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.35) 35%, rgba(15, 23, 42, 0.98) 100%);
+}
+
+.project-badge {
+    align-self: flex-end;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--clr-white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.project-badge svg {
+    width: 14px;
+    height: 14px;
+}
+
+.project-card-info h3 {
+    color: var(--clr-white);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.project-card-info p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+}
+
+.project-card-action {
+    margin-top: 0.5rem;
+}
+
+.project-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--clr-white);
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(4px);
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.25s ease;
+}
+
+.project-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+.project-card:hover .project-btn {
+    background: var(--clr-white);
+    color: var(--clr-primary-dark);
+    border-color: var(--clr-white);
+}
+
+/* Gallery Carousel Modal */
+.gallery-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 15, 29, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.gallery-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.gallery-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    color: var(--clr-white);
+    font-size: 2rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 3020;
+}
+
+.gallery-modal-close:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.1);
+}
+
+.gallery-modal-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+.gallery-modal-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--clr-white);
+    padding: 0 0.5rem;
+}
+
+.gallery-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.gallery-modal-title h3 {
+    color: var(--clr-white);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.gallery-counter {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.gallery-modal-stage {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    max-height: 65vh;
+}
+
+.gallery-image-container {
+    width: 100%;
+    height: 100%;
+    max-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+#gallery-current-img {
+    max-width: 100%;
+    max-height: 65vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    user-select: none;
+}
+
+.gallery-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: var(--clr-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    z-index: 3010;
+}
+
+.gallery-nav-btn svg {
+    width: 26px;
+    height: 26px;
+}
+
+.gallery-nav-btn:hover {
+    background: var(--clr-white);
+    color: var(--clr-primary-dark);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-nav-btn.prev {
+    left: -25px;
+}
+
+.gallery-nav-btn.next {
+    right: -25px;
+}
+
+.gallery-thumbnails-strip {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.gallery-thumbnail-item {
+    width: 68px;
+    height: 50px;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.5;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.gallery-thumbnail-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-thumbnail-item:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+.gallery-thumbnail-item.active {
+    opacity: 1;
+    border-color: var(--clr-white);
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Video Banner (Último Proyecto Destacado) */
 .video-banner {
     position: relative;
-    padding: 6rem 0;
+    padding: 7rem 0 6rem;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     color: var(--clr-white);
+    transition: var(--transition);
 }
 
 .bg-video {
@@ -733,6 +1050,8 @@ ul {
     transform: translate(-50%, -50%);
     z-index: -2;
     object-fit: cover;
+    filter: brightness(0.95);
+    transition: filter 0.5s ease;
 }
 
 .video-overlay {
@@ -741,25 +1060,248 @@ ul {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(15, 23, 42, 0.7);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.65) 50%, rgba(15, 23, 42, 0.85) 100%);
     z-index: -1;
+    transition: background 0.5s ease, opacity 0.5s ease;
+}
+
+.video-banner:hover .video-overlay {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0.3) 50%, rgba(15, 23, 42, 0.6) 100%);
 }
 
 .video-content {
     position: relative;
     z-index: 1;
-    max-width: 800px;
+    max-width: 850px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.video-tag {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: var(--clr-white) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
 }
 
 .video-content h2 {
     color: var(--clr-white);
-    font-size: 2.5rem;
+    font-size: clamp(2rem, 4vw, 3rem);
     margin-bottom: 1rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
-.video-content p {
-    font-size: 1.2rem;
-    opacity: 0.9;
+.video-description {
+    font-size: 1.15rem;
+    opacity: 0.95;
+    max-width: 680px;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Play Button with Pulse Animation */
+.play-btn-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+}
+
+.video-play-btn {
+    width: 72px;
+    height: 72px;
+    background: var(--clr-white);
+    color: var(--clr-primary);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: pulseRing 2.2s infinite;
+}
+
+.video-play-btn svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+    stroke: none;
+    margin-left: 4px;
+}
+
+.video-play-btn:hover {
+    transform: scale(1.15);
+    background: var(--clr-white);
+    color: var(--clr-primary-dark);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.play-btn-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--clr-white);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes pulseRing {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+}
+
+/* Project Specs Card Overlay */
+.project-specs-card {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 1.25rem 2.25rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    flex-wrap: wrap;
+    transition: var(--transition);
+}
+
+.project-specs-card:hover {
+    background: rgba(15, 23, 42, 0.85);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.spec-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-align: left;
+}
+
+.spec-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--clr-white);
+}
+
+.spec-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.spec-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.spec-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    color: var(--clr-white);
+}
+
+.spec-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--clr-white);
+}
+
+/* Lightbox Modal */
+.lightbox-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.lightbox-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 1000px;
+    width: 100%;
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    transform: scale(0.92);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lightbox-modal.active .lightbox-content {
+    transform: scale(1);
+}
+
+.lightbox-content video {
+    width: 100%;
+    height: auto;
+    max-height: 80vh;
+    display: block;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    color: var(--clr-white);
+    font-size: 2rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 2010;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.1);
 }
 
 /* Media Queries */
@@ -823,4 +1365,67 @@ ul {
         width: 44px;
         height: 44px;
     }
+
+    .project-specs-card {
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.2rem 1.5rem;
+    }
+
+    .video-banner {
+        padding: 5rem 0 4rem;
+    }
+
+    .lightbox-modal {
+        padding: 0.75rem;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.6rem;
+    }
+
+    .gallery-modal {
+        padding: 0.75rem;
+    }
+
+    .gallery-modal-close {
+        top: 10px;
+        right: 10px;
+        width: 38px;
+        height: 38px;
+        font-size: 1.6rem;
+    }
+
+    .gallery-nav-btn.prev {
+        left: 5px;
+    }
+
+    .gallery-nav-btn.next {
+        right: 5px;
+    }
+
+    .gallery-modal-stage {
+        min-height: 240px;
+        max-height: 55vh;
+    }
+
+    #gallery-current-img {
+        max-height: 55vh;
+    }
+
+    .gallery-modal-title h3 {
+        font-size: 1.1rem;
+    }
+
+    .logo img {
+        height: 48px;
+        width: 48px;
+    }
 }
+
