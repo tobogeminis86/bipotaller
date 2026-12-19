@@ -124,7 +124,7 @@ h1{font:400 clamp(23px,2.7vw,38px)/1.32 Arial,Helvetica,sans-serif;letter-spacin
 .fila{display:flex;gap:clamp(16px,2.4vw,32px);margin-bottom:clamp(32px,4.5vw,56px)}
 .ob{flex:var(--r) 1 0;margin:0}
 .ob .f{display:flex;gap:8px}
-.ob button{flex:var(--a) 1 0;aspect-ratio:var(--a)}
+.ob button{flex:calc(var(--a)*10) 1 0;aspect-ratio:var(--a)}
 .ob figcaption{margin-top:12px;color:var(--soft);font-size:16px}
 .ob figcaption p{max-width:58ch}.ob figcaption b{display:block;color:var(--ink);font:900 20px/1.2 var(--negra);font-synthesis:none}
 .mas{flex:1.25 1 0;background:#26282a;color:#fff;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;align-items:flex-start}
@@ -148,16 +148,17 @@ dialog[open]{display:grid;grid-template-rows:auto 1fr}
 .lam{background:#fff;padding:clamp(12px,2vw,28px);display:grid;place-items:center}.pr .lam{height:clamp(210px,28vw,380px)}
 .pr .lam img{width:100%;height:100%;object-fit:contain}.tira{padding-block:clamp(28px,5vw,64px)}
 .tb{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(12px,1.6vw,20px)}.tb .lam{height:clamp(220px,31vw,440px)}.tb img{width:100%;height:100%;object-fit:contain}.tb .lam,.pr .lam{grid-template-rows:minmax(0,1fr)}.lam.lleno{padding:0}.lleno img{object-fit:cover}
-.mm .ct{margin-top:20px}#proceso .ct>p{margin:0}
+.mm .ct{margin-top:20px}.fin{margin:0}.fin img{display:block;width:100%;height:auto}.fin figcaption{margin-top:8px;font-size:15px}#proceso .ct>p{margin:0}
 #proceso h3{font-size:clamp(20px,2vw,25px)}.pr h3{margin-top:18px}#proceso article p{margin-top:8px}
 @media(max-width:760px){.pr{grid-template-columns:1fr}.pr .lam{height:250px}.tb{grid-template-columns:1fr}.tira{overflow-x:auto;display:block}.tira img{width:900px;max-width:none}}
 </style>
 <section id="proceso"><div class="w">
   <div class="ct"><h2>En proceso</h2><p>Lo que hoy está en obra y sobre la mesa de dibujo.</p></div>
   <article class="mm">
-    <div class="tb"><div class="lam lleno"><img src="img/the-break.jpg" width="1050" height="595" loading="lazy" alt="Modelo del restobar The Break: volumen bajo con terraza en el segundo nivel, escala exterior y mesas sobre una plataforma de madera"></div>
-      <div class="lam"><img src="img/the-break-estructura.jpg" width="1200" height="1041" loading="lazy" alt="Modelo de la estructura de acero del restobar con sus fundaciones"></div></div>
-    <div class="ct"><h3>The Break, en construcción</h3><p>Restobar en María Pinto. Una estructura de acero con bar y cocina en el primer nivel, terraza arriba y una plataforma de madera que saca las mesas al jardín.</p></div>
+    <div class="tb"><div class="lam lleno"><img src="img/the-break-obra-1.jpg" width="1180" height="650" loading="lazy" alt="Obra de The Break vista de frente: pilares y vigas de acero negro montados sobre dados de hormigón"></div>
+      <div class="lam lleno"><img src="img/the-break-obra-2.jpg" width="960" height="915" loading="lazy" alt="La misma estructura vista desde la esquina del jardín, con los arriostres provisorios y los andamios puestos"></div></div>
+    <div class="ct"><div><h3>The Break Baracaldo, en construcción</h3><p>Restobar en María Pinto. La estructura de acero ya está en pie sobre sus fundaciones. Tendrá bar y cocina en el primer nivel, terraza arriba y una plataforma de madera que saca las mesas al jardín.</p></div>
+      <figure class="fin"><img src="img/the-break.jpg" width="1050" height="595" loading="lazy" alt="Modelo del restobar The Break: volumen bajo con terraza en el segundo nivel, escala exterior y mesas sobre una plataforma de madera"><figcaption>El modelo del proyecto terminado</figcaption></figure></div>
   </article>
   <article class="mm">
     <div class="lam tira"><img src="img/mariamiguel-corte.jpg" width="2600" height="175" loading="lazy" alt="Corte longitudinal del proyecto Mariamiguel: una secuencia de cubiertas bajas de distinta altura"></div>
@@ -346,7 +347,9 @@ const pasos=[['zanartu-1','9 de mayo','Se fabrican las cerchas en el taller','Ce
 const obras=[
  [{t:'Colegio Mayflower',l:'Lo Barnechea',d:'Cubierta con solo cuatro apoyos. Su forma evacúa la lluvia y evita que se acumule nieve. Diseño, fabricación e instalación.',f:[['mayflower-4',.75,'Montaje de una esquina de la vela con andamio'],['mayflower-2',.75,'La vela vista desde el corredor del segundo piso'],['mayflower-3',.75,'La cubierta instalada sobre el acceso']]}],
  [{t:'Hospital de Carabineros',l:'HOSCAR, Providencia',d:'Zona de descanso bajo arcos blancos. Diseño, arquitectura y supervisión en obra.',f:[['hoscar-1',1.333,'Patio con bancas bajo la cubierta de arcos blancos'],['hoscar-2',.75,'Las cubiertas entre los pabellones rojos'],['hoscar-3',.75,'Acceso al patio cubierto, junto al edificio del hospital']]}],
- [{t:'Acero y mobiliario',l:'Otros trabajos',d:'Escalera curva fabricada en acero y barra iluminada con estantería de acero y madera.',f:[['escalera',.815,'Escalera curva de acero en un galpón'],['barra',.75,'Barra iluminada con estantería de madera y acero']]}]
+ [{t:'Escalera curva',l:'Acero',d:'Vigas y barandas curvas de acero, con peldaños en abanico y terminación en gris claro.',f:[['escalera-1',.75,'Escalera curva de acero gris claro vista desde el primer peldaño'],['escalera-2',.75,'La viga curva y las barandas de la escalera vistas de costado'],['escalera-3',.75,'La escalera vista desde abajo, con los peldaños en abanico']]}],
+ [{t:'Domo de acero reutilizado',l:'Estructura geodésica',d:'Diseñado para dar otra vida a aceros de una obra anterior que estaban en buen estado.',f:[['domo-acero',1.124,'Estructura de domo geodésico en acero blanco, armada en un terreno abierto']]},
+  {t:'Mobiliario iluminado',l:'Barra y estantería',d:'Barra con luz integrada y estantería de acero y madera.',f:[['barra-lista',.75,'Barra iluminada terminada, con pisos altos, lámparas colgantes y estantería de acero y madera']]}]
 ];
 // Experiencia del equipo en empresas del rubro
 const exp=[
