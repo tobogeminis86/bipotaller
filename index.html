@@ -1,436 +1,384 @@
 <!DOCTYPE html>
-<html lang="es">
-
+<html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bipotaller | Arquitectura Textil y Gestión Normativa</title>
-    <!-- Modern Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;700;800&display=swap"
-        rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="./style.css">
+<meta charset="utf-8">
+<title>Bipotaller</title>
+<meta name="claude:search" content="Sitio web de Bipotaller, oficina de arquitectura textil y regularización de propiedades en Chile. Diseño sobrio en blanco, negro y gris hormigón, con una membrana tensada frente a la cordillera en portada, las etapas de una obra, proyectos en proceso, experiencia del equipo, un plano que muestra casas sin permiso y regularizadas, una guía sobre permisos y la Ley del Mono y contacto por WhatsApp.">
+<meta name="description" content="Bipotaller: membranas tensadas, domos y cubiertas desmontables, y regularización de propiedades ante la DOM.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<meta property="og:title" content="Bipotaller">
+<meta property="og:description" content="Cubiertas de membrana y acero. Permisos y regularizaciones ante la Dirección de Obras.">
+<meta property="og:image" content="https://bipotaller.cl/img/compartir.jpg">
+<meta property="og:url" content="https://bipotaller.cl/">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
+<style>
+/* Dos polos en blanco y negro, como el logo: la forma va en claro, la norma en negro. Hormigón y grafito de apoyo. El color lo ponen las fotos.
+   Archivo Black solo reemplaza a Arial Black en equipos que no la traen (Android). */
+:root{color-scheme:light dark;--negra:"Arial Black","Arial-Black","Archivo Black",Arial,sans-serif;--grafito:#3e4144;--hormigon:light-dark(#dddedc,#2c2e30);--bg:light-dark(#fff,#17181a);--ink:light-dark(#26282a,#f4f4f2);--soft:light-dark(#4b4e51,#b9bbbc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--negra);font-weight:900;font-synthesis:none;margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(29px,4.3vw,48px)}
+p{margin:0;max-width:62ch}img{display:block;width:100%;height:auto}a{color:inherit}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;font:600 16px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+.btn.full{background:#fff;color:#26282a;border-color:#fff}
+.btn.neg{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-    <!-- Floating Social Bar -->
-    <div class="floating-social" aria-label="Redes sociales flotantes">
-        <a href="https://www.instagram.com/bipotaller" target="_blank" rel="noopener noreferrer"
-            class="float-btn float-instagram" title="Síguenos en Instagram">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-            </svg>
-            <span class="float-tooltip">Instagram</span>
-        </a>
-        <a href="https://www.facebook.com/bipotaller" target="_blank" rel="noopener noreferrer"
-            class="float-btn float-facebook" title="Síguenos en Facebook">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-            </svg>
-            <span class="float-tooltip">Facebook</span>
-        </a>
-        <a href="https://wa.me/56965824228" target="_blank" rel="noopener noreferrer" class="float-btn float-whatsapp"
-            title="Escríbenos por WhatsApp">
-            <i data-lucide="message-circle"></i>
-            <span class="float-tooltip">WhatsApp</span>
-        </a>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:#fff;color:#26282a;border-bottom:1px solid #c9cac8}
+header .w{display:flex;align-items:center;gap:28px;height:72px}
+.logo{margin-right:auto}.logo img{width:auto;height:54px}
+header nav{display:flex;gap:28px}header nav a{text-decoration:none;font-weight:500;padding:11px 0}
+header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:860px){html{scroll-padding-top:112px}header .w{flex-wrap:wrap;height:auto;padding-top:10px;gap:0 16px}header .btn{padding:8px 14px;min-height:44px;font-size:15px}header nav{order:3;width:100%;justify-content:space-between;font-size:15px;gap:12px}}
+.hero{background:var(--hormigon)}
+.hero .w{padding-block:clamp(26px,3vw,44px);display:grid;grid-template-columns:1fr auto;gap:24px clamp(28px,5vw,72px);align-items:center}
+h1{font:400 clamp(23px,2.7vw,38px)/1.32 Arial,Helvetica,sans-serif;letter-spacing:-.01em;max-width:34em;text-wrap:pretty}
+.hero p{font-size:17px;margin-top:14px;color:var(--soft)}
+.acts{display:flex;flex-direction:column;gap:12px}.acts .btn{justify-content:center}
+.hero>img{height:clamp(420px,58vw,940px);object-fit:cover;object-position:50% 30%}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}}
+</style>
+<header><div class="w">
+  <a class="logo" href="#inicio" aria-label="Bipotaller, inicio"><img src="img/logo.png" width="1034" height="309" alt="Bipotaller"></a>
+  <nav aria-label="Principal"><a href="#textil">Textil</a><a href="#obras">Obras</a><a href="#experiencia">Experiencia</a><a href="#normativa">Permisos</a></nav>
+  <a class="btn" style="background:#26282a;color:#fff;border-color:#26282a" href="#contacto">Conversemos</a>
+</div></header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="w">
+    <div><h1>Entre la libertad de la forma y el rigor de la norma</h1>
+    <p>Cubiertas de membrana y acero. Permisos y regularizaciones.</p></div>
+    <div>
+    <div class="acts"><a class="btn neg" href="#textil">Quiero cubrir un espacio</a><a class="btn" href="#normativa">Permisos y regularización</a></div></div>
+  </div>
+  <img src="img/hero.jpg" width="2200" height="1437" alt="Dos personas sobre una membrana blanca recién tensada en una azotea de Ñuñoa, con la cordillera nevada al fondo">
+</section>
+
+<style>
+#textil{padding:clamp(64px,9vw,120px) 0}
+.tx{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,5vw,72px);align-items:center}
+.tx p{margin-top:22px;color:var(--soft);font-size:18px}
+.tx .btn{margin-top:30px}
+.tx img{aspect-ratio:1/1;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px);margin:clamp(40px,6vw,72px) 0 0}
+.facts dt{font:900 22px/1.15 var(--negra);font-synthesis:none}.facts dd{margin:8px 0 0;color:var(--soft)}
+.dias{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(48px,7vw,96px)}
+.dias h3{font-size:clamp(24px,3vw,34px)}.dias p{margin-top:12px;color:var(--soft)}
+.dias ul{list-style:none;margin:26px 0 0;padding:0}.dias li{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin-bottom:22px}
+.dias b{font:900 20px/1.2 var(--negra);font-synthesis:none}.dias i{grid-column:1/-1;height:14px;background:var(--ink)}
+@media(max-width:760px){.tx,.facts,.dias{grid-template-columns:1fr}}
+</style>
+<section id="textil"><div class="w">
+  <div class="tx">
+    <div><h2>Techos que se tensan</h2>
+      <p>Cubrimos patios, terrazas, canchas y locales con estructuras de acero y membranas de alta resistencia. Es una alternativa liviana a la construcción tradicional, rápida de instalar y capaz de salvar grandes áreas.</p>
+      <p>Y si el lugar cambia, la estructura también: se desmonta o se traslada.</p>
+      <a class="btn neg" href="#contacto">Cotizar una cubierta</a></div>
+    <img src="img/vela.jpg" width="1400" height="1400" loading="lazy" alt="Vela de membrana clara tensada sobre el patio del Colegio Mayflower">
+  </div>
+  <div class="dias">
+    <img src="img/detalle.jpg" width="1200" height="900" loading="lazy" alt="Esquina de una membrana blanca con su placa de acero apernada y los cables de borde">
+    <div><h3>Todo se juega en la esquina</h3><p>Cada punta lleva una placa de acero apernada que recibe la membrana y los cables de borde. Ahí se concentra la fuerza que mantiene el techo firme y sin arrugas.</p></div>
+    
+  </div>
+  <dl class="facts">
+    <div><dt>Grandes luces</dt><dd>Superficies amplias sin apoyos intermedios, con el espacio libre.</dd></div>
+    <div><dt>Nieve, viento y sol</dt><dd>Estructuras calculadas para nieve y viento, con membranas resistentes a la radiación UV.</dd></div>
+    <div><dt>La luz que necesites</dt><dd>Membranas traslúcidas para aprovechar el día, o blackout para oscurecer.</dd></div>
+  </dl>
+</div></section>
+
+<style>
+.zan{background:var(--hormigon);padding:clamp(64px,8vw,104px) 0}
+.zan .ct p{color:inherit}
+.paso{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.4vw,18px);margin:clamp(28px,4vw,52px) 0 0;padding:0;list-style:none}
+.paso button{width:100%;aspect-ratio:3/4}
+.paso time{display:block;margin-top:12px;font:900 17px/1.2 var(--negra);font-synthesis:none}
+.paso span{display:block;margin-top:4px;font-size:16px;line-height:1.4}
+.zan .btn{margin-top:20px}
+@media(max-width:860px){.paso{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.paso li{flex:0 0 min(62vw,270px);scroll-snap-align:start}}
+</style>
+<section class="zan" aria-labelledby="zt"><div class="w">
+  <div class="ct"><h2 id="zt">Del taller a la azotea</h2>
+    <div><p>Azotea Zañartu, Ñuñoa, 2024. Dos tensoestructuras gemelas y planas. El marco de cerchas absorbe toda la fuerza de la membrana, así que no hay diagonales que ensucien la vista.</p><a class="btn" href="https://bipotaller.cl/assets/vid/vid01.mp4">Ver el video de la obra</a></div></div>
+  <ol class="paso" id="paso" tabindex="0" aria-label="Etapas de la obra"></ol>
+</div></section>
+
+<style>
+#obras{padding:clamp(64px,9vw,120px) 0}
+#obras h2{margin-bottom:clamp(28px,4vw,48px)}
+.fila{display:flex;gap:clamp(16px,2.4vw,32px);margin-bottom:clamp(32px,4.5vw,56px)}
+.ob{flex:var(--r) 1 0;margin:0}
+.ob .f{display:flex;gap:8px}
+.ob button{flex:var(--a) 1 0;aspect-ratio:var(--a)}
+.ob figcaption{margin-top:12px;color:var(--soft);font-size:16px}
+.ob figcaption p{max-width:58ch}.ob figcaption b{display:block;color:var(--ink);font:900 20px/1.2 var(--negra);font-synthesis:none}
+.mas{flex:1.25 1 0;background:#26282a;color:#fff;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;align-items:flex-start}
+.mas h3{font-size:clamp(22px,2.4vw,30px)}
+@media(max-width:760px){.ob .cua{display:grid;grid-template-columns:1fr 1fr}.fila{flex-direction:column}.ob,.mas{flex:none}}
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#26282a;color:#fff}
+dialog[open]{display:grid;grid-template-rows:auto 1fr}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 20px}.bar span{margin-right:auto;font-weight:600}
+.bar .btn{padding:8px 16px;min-height:44px;font-size:15px}
+#car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;min-height:0}
+#car img{flex:0 0 100%;scroll-snap-align:center;height:100%;object-fit:contain}
+@media(max-width:600px){.bar{flex-wrap:wrap}.bar span{width:100%}}
+</style>
+<section id="obras"><div class="w">
+  <h2>Obras</h2>
+  <div id="gal"></div>
+</div></section>
+<style>
+#proceso{background:var(--hormigon);padding:clamp(64px,8vw,104px) 0}
+.mm,.pr{margin-top:clamp(28px,4vw,48px)}.pr{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,40px)}
+.lam{background:#fff;padding:clamp(12px,2vw,28px);display:grid;place-items:center}.pr .lam{height:clamp(210px,28vw,380px)}
+.pr .lam img{width:100%;height:100%;object-fit:contain}.tira{padding-block:clamp(28px,5vw,64px)}
+.tb{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(12px,1.6vw,20px)}.tb .lam{height:clamp(220px,31vw,440px)}.tb img{width:100%;height:100%;object-fit:contain}.tb .lam,.pr .lam{grid-template-rows:minmax(0,1fr)}.lam.lleno{padding:0}.lleno img{object-fit:cover}
+.mm .ct{margin-top:20px}#proceso .ct>p{margin:0}
+#proceso h3{font-size:clamp(20px,2vw,25px)}.pr h3{margin-top:18px}#proceso article p{margin-top:8px}
+@media(max-width:760px){.pr{grid-template-columns:1fr}.pr .lam{height:250px}.tb{grid-template-columns:1fr}.tira{overflow-x:auto;display:block}.tira img{width:900px;max-width:none}}
+</style>
+<section id="proceso"><div class="w">
+  <div class="ct"><h2>En proceso</h2><p>Lo que hoy está en obra y sobre la mesa de dibujo.</p></div>
+  <article class="mm">
+    <div class="tb"><div class="lam lleno"><img src="img/the-break.jpg" width="1050" height="595" loading="lazy" alt="Modelo del restobar The Break: volumen bajo con terraza en el segundo nivel, escala exterior y mesas sobre una plataforma de madera"></div>
+      <div class="lam"><img src="img/the-break-estructura.jpg" width="1200" height="1041" loading="lazy" alt="Modelo de la estructura de acero del restobar con sus fundaciones"></div></div>
+    <div class="ct"><h3>The Break, en construcción</h3><p>Restobar en María Pinto. Una estructura de acero con bar y cocina en el primer nivel, terraza arriba y una plataforma de madera que saca las mesas al jardín.</p></div>
+  </article>
+  <article class="mm">
+    <div class="lam tira"><img src="img/mariamiguel-corte.jpg" width="2600" height="175" loading="lazy" alt="Corte longitudinal del proyecto Mariamiguel: una secuencia de cubiertas bajas de distinta altura"></div>
+    <div class="ct"><h3>Proyecto Mariamiguel</h3><p>Conjunto comercial en María Pinto: un galpón y una línea de locales bajo cubiertas de distinta altura, hoy en etapa de proyecto.</p></div>
+  </article>
+  <div class="pr">
+    <article><div class="lam"><img src="img/mariamiguel-estructura.jpg" width="1029" height="663" loading="lazy" alt="Modelo tridimensional de la estructura de acero del galpón"></div>
+      <h3>Mariamiguel, la estructura</h3><p>Todo el conjunto se resuelve en acero: marcos, costaneras y fundaciones bajo cada pilar.</p></article>
+    <article><div class="lam"><img src="img/centro-comercial.jpg" width="1700" height="933" loading="lazy" alt="Vista aérea del modelo: volúmenes bajos en torno a un patio, con estacionamientos y árboles al frente"></div>
+      <h3>Centro comercial en María Pinto</h3><p>Locales, supermercado y restaurante ordenados en torno a un patio interior, con estacionamientos arbolados hacia el camino.</p></article>
+  </div>
+  <article class="mm">
+    <div class="tb"><div class="lam"><img src="img/monita-modelo.jpg" width="955" height="708" loading="lazy" alt="Modelo tridimensional de la casa sin techo, con los recintos, los muros vidriados y la nueva distribución a la vista"></div>
+      <div class="lam"><img src="img/monita-croquis.jpg" width="1112" height="640" loading="lazy" alt="Croquis a mano: una persona trabaja frente a una franja abierta en el muro"></div></div>
+    <div class="ct"><h3>Fundo La Monita</h3><p>Reorganización de una casa patronal de madera que hoy se usa como oficinas. La propuesta ordena los recorridos, descubre la estructura y abre una franja de luz a la altura de los ojos. Del croquis al modelo.</p></div>
+  </article>
+</div></section>
+<dialog id="visor" aria-label="Fotos de obras"><div class="bar"><span id="cap" aria-live="polite"></span><button class="btn" id="ant">Anterior</button><button class="btn" id="sig">Siguiente</button><button class="btn" id="cer">Cerrar</button></div><div id="car" tabindex="0"></div></dialog>
+
+<style>
+.cod{background:var(--grafito);color:#fff;--ink:#fff;--soft:#c9cccd}
+.ex{padding-block:clamp(64px,8vw,104px) clamp(36px,5vw,64px)}.ct p+p{margin-top:14px}.cod .hoy{font:900 clamp(22px,2.4vw,30px)/1.2 var(--negra);font-synthesis:none;color:#fff;margin-top:24px}
+.gx{font-size:clamp(24px,3vw,34px)}.dx{margin-block:clamp(56px,7vw,96px)}.dx>div>p{margin-top:12px}
+.dias.bx{display:block;margin:0}.dias.bx ul{margin-top:6px}
+.cod .big{height:min(80vh,47.8vw);min-height:280px;object-fit:cover;object-position:50% 70%}
+.ci{padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,104px)}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(28px,5vw,72px);align-items:start}
+.cod .ct p{color:#d3d5d6}
+.cod .pl{width:min(1040px,100%);margin:clamp(32px,5vw,64px) auto}
+.tres{display:flex;gap:8px}.tres button{flex:var(--a) 1 0;aspect-ratio:var(--a)}
+button.foto{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+button.foto img{height:100%;object-fit:cover;transition:transform .5s}button.foto:hover img{transform:scale(1.04)}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+</style>
+<section class="cod" id="experiencia" aria-labelledby="ct">
+  <div class="w ex"><div class="ct"><h2 id="ct">La experiencia detrás</h2>
+    <div><p>El diseño, la producción y la supervisión de estas obras, hechas para otras empresas del rubro, fueron nuestra escuela.</p><p>Ahí aprendimos a resolver en alta montaña, en el desierto y contra el tiempo. Ese conocimiento va siempre con nosotros, y es nuestra mayor ventaja.</p><p class="hoy">Hoy somos Bipotaller.</p></div></div></div>
+  <img class="big" src="img/codelco-1.jpg" width="2200" height="1053" loading="lazy" alt="Comedores de Codelco: nave blanca de domos unidos, con un domo menor al costado, en el desierto de Atacama">
+  <div class="w ci">
+    <div class="ct"><h3 class="gx">Comedores Codelco</h3>
+      <p>División El Salvador, Región de Atacama. Comedor, cocina y baños en una nave textil de domos unidos, montada en 30 días. Rol: diseño y arquitectura, gestión de producción y jefatura de obra.</p></div>
+    <img class="pl" src="img/plano-codelco.png" width="1047" height="627" loading="lazy" alt="Planta de arquitectura del comedor: nave central con mesas y tres domos conectados para cocina y servicios">
+    <div class="tres" id="cofo"></div>
+    <div class="ct dx"><div><h3 class="gx">Montaje en días</h3>
+      <p>Lo que tomó instalar tres de estas obras en terreno.</p></div><div class="dias bx">
+      <ul><li><span>Corona Sunset</span><b>5 días</b><i style="width:16.7%"></i></li><li><span>Domo El Colorado</span><b>10 días</b><i style="width:33.3%"></i></li><li><span>Comedores Codelco</span><b>30 días</b><i style="width:100%"></i></li></ul></div></div>
+    <div id="exp"></div>
+  </div>
+</section>
+
+<style>
+#normativa{background:#26282a;color:#fff;padding:clamp(64px,9vw,112px) 0}
+#normativa h2{max-width:20ch}
+.intro{font-size:19px;margin-top:20px;max-width:54ch}
+.nm{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.plano{position:sticky;top:96px}
+.plano svg{width:100%;display:block}
+.plano text{fill:#fff;font:600 17px Arial,Helvetica,sans-serif}
+.sw{display:flex;border:2px solid #fff;margin-top:18px}
+.sw button+button{border-left:2px solid #fff}
+.sw button{flex:1;min-height:48px;border:0;background:none;color:#fff;font:600 16px/1.2 Arial,Helvetica,sans-serif;cursor:pointer;padding:8px}
+.sw button[aria-pressed=true]{background:#fff;color:#26282a}
+.plano output{display:block;margin-top:14px;min-height:3.2em}
+.amp{fill:url(#ray);stroke-dasharray:12 9;transition:fill .3s}
+.casa{fill:none;stroke:none}.todo .casa{fill:url(#ray)}.todo .mu{stroke-width:5;stroke-dasharray:12 9}
+.ok .amp{fill:#fff;stroke-dasharray:none}.ok #ta{fill:#26282a}.ok .pu{stroke:#26282a}
+.ne{margin:0}.ne div{padding:20px 0;border-top:1px solid #8a8d8f}.ne div:last-child{border-bottom:1px solid #8a8d8f}
+.ne dt{font:900 clamp(18px,1.7vw,21px)/1.2 var(--negra);font-synthesis:none}.ne dd{margin:6px 0 0}
+#normativa .btn{margin-top:32px}
+.sub{font-size:clamp(22px,2.8vw,32px);margin-top:clamp(56px,7vw,96px)}
+.cam{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(20px,3.5vw,48px);margin:28px 0 0}
+.cam.cu{grid-template-columns:repeat(4,1fr)}
+.cam div{border-top:1px solid #8a8d8f;padding-top:16px}.cam dt{font:900 18px/1.25 var(--negra);font-synthesis:none}.cam dd{margin:8px 0 0;color:#d9dbdc}
+.mono{background:#fff;color:#26282a;padding:clamp(22px,4vw,56px);margin-top:clamp(56px,7vw,96px);scroll-margin-top:90px}
+.mono h3{font-size:clamp(22px,2.8vw,32px);max-width:24ch}.mono p{margin-top:16px}
+.mono table{width:100%;border-collapse:collapse;margin:28px 0 8px;table-layout:fixed}
+.mono th,.mono td{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid #b5b8b9}
+.mono thead th{font:900 18px/1.2 var(--negra);font-synthesis:none;border-bottom:3px solid #26282a}
+.mono th:first-child{width:24%;padding-left:0}.mono td:last-child,.mono thead th:last-child{background:#dddedc}
+.mono .fu{font-size:14px;color:#4b4e51}.oc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){.cam,.cam.cu{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cam,.cam.cu{grid-template-columns:1fr}.mono{margin-inline:-20px}.mono thead th{font-size:15px}.mono tbody tr{display:grid;grid-template-columns:1fr 1fr}.mono tbody th{grid-column:1/-1;width:auto!important;border:0;padding:14px 0 4px}.mono thead tr{display:grid;grid-template-columns:1fr 1fr}.mono thead th:first-child{display:none}.mono td{padding:8px 10px 14px}.mono td:first-of-type,.mono thead th:nth-child(2){padding-left:0}.sw button{font-size:14px}}
+@media(max-width:860px){.nm{grid-template-columns:1fr}.plano{position:static}}
+</style>
+<section id="normativa"><div class="w">
+  <h2>Lo que no está declarado, no existe en el papel</h2>
+  <p class="intro">Una casa o una ampliación puede llevar años en pie y seguir fuera de los registros. Regularizamos ampliaciones y viviendas completas, y tramitamos permisos de obra nueva ante la Dirección de Obras Municipales (DOM).</p>
+  <div class="nm">
+    <div class="plano" id="plano">
+      <svg viewBox="0 0 560 380" fill="none" stroke="#fff" role="img" aria-label="Plano de una casa con una ampliación">
+        <defs><pattern id="ray" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V14" stroke="#fff" stroke-width="2" opacity=".6"/></pattern></defs>
+        <rect class="casa" x="8" y="62" width="344" height="256"/><rect class="amp" x="352" y="112" width="200" height="206" stroke-width="5"/>
+        <path class="mu" stroke-width="9" d="M8 62H352V318H196M136 318H8V62M8 196H92M148 196H196V62M196 196V150M196 240V318M196 196H214M270 196H352"/>
+        <g stroke-width="2"><path d="M136 318V258A60 60 0 0 1 196 318M148 196V140A56 56 0 0 0 92 196M214 196V252A56 56 0 0 0 270 196"/><path d="M50 62h90M236 62h80M8 226v60" stroke="#26282a" stroke-width="4"/></g>
+        <path class="pu" stroke-width="3" d="M430 318V262A56 56 0 0 1 486 318"/>
+        <text x="8" y="38" stroke="none" id="tc">Casa con recepción final</text><text x="556" y="96" text-anchor="end" style="font-size:16px" stroke="none" id="te">Ampliación sin permiso</text>
+        <rect x="376" y="186" width="152" height="36" fill="#26282a" stroke="none" id="fo"/><text id="ta" x="452" y="210" text-anchor="middle" stroke="none">No declarada</text>
+      </svg>
+      <div class="sw" role="group" aria-label="Estado de la propiedad"><button data-e="amp" aria-pressed="true">Ampliación sin permiso</button><button data-e="todo" aria-pressed="false">Casa completa sin permiso</button><button data-e="ok" aria-pressed="false">Todo regularizado</button></div>
+      <output id="msg">La casa está en regla, pero lo que se construyó después no figura ante la DOM.</output>
     </div>
-
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <img src="./assets/logo.jpg" alt="Bipotaller Logo">
-            </a>
-            <div class="nav-links">
-                <a href="#arquitectura-textil">Arquitectura Textil</a>
-                <a href="#gestion-normativa">Gestión Normativa</a>
-                <a href="#proyectos">Proyectos</a>
-
-                <div class="nav-socials">
-                    <a href="https://www.instagram.com/bipotaller" target="_blank" rel="noopener noreferrer"
-                        class="nav-social-btn instagram" aria-label="Instagram" title="Instagram @bipotaller">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-                        </svg>
-                    </a>
-                    <a href="https://www.facebook.com/bipotaller" target="_blank" rel="noopener noreferrer"
-                        class="nav-social-btn facebook" aria-label="Facebook" title="Facebook @bipotaller">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <a href="#contacto" class="btn btn-primary">Conversemos</a>
-            </div>
-            <button class="mobile-menu-btn" aria-label="Abrir menú">
-                <i data-lucide="menu"></i>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <header class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-content">
-            <h1>Arquitectura Textil y Gestión Normativa</h1>
-            <p class="subtitle">Estructuras tensadas de vanguardia y regularización integral de propiedades bajo norma.
-            </p>
-            <div class="hero-actions">
-                <a href="#arquitectura-textil" class="btn btn-primary">Arquitectura Textil</a>
-                <a href="#gestion-normativa" class="btn btn-outline">Gestión Normativa</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Arquitectura Textil Section (Primero) -->
-    <section id="arquitectura-textil" class="section">
-        <div class="container split-layout">
-            <div class="split-content">
-                <span class="section-tag">Innovación &amp; Diseño</span>
-                <h2>Arquitectura Textil</h2>
-                <p class="lead">Áreas cubiertas mediante estructuras desmontables y textiles de alta ingeniería.</p>
-                <p>Utilizamos estructuras de acero y membranas de alta resistencia para cubrir grandes áreas de forma
-                    rápida, elegante y eficiente.</p>
-                <p>Es una excelente alternativa a la construcción tradicional que permite cubrir patios, terrazas,
-                    canchas o locales con
-                    materiales livianos y sistemas que se pueden desmontar o trasladar según se necesite.</p>
-                <ul class="benefit-list">
-                    <li><i data-lucide="check-circle-2"></i> Estructuras de acero de alta durabilidad</li>
-                    <li><i data-lucide="check-circle-2"></i> Membranas de alta resistencia UV e intemperie</li>
-                    <li><i data-lucide="check-circle-2"></i> Sistemas desmontables, modulares y adaptables</li>
-                </ul>
-                <div class="section-cta-link">
-                    <a href="#contacto" class="btn btn-primary">Cotizar Arquitectura Textil</a>
-                </div>
-            </div>
-            <div class="split-image">
-                <img src="./assets/normativa_bg.jpg" alt="Diseño de Arquitectura Textil">
-            </div>
-        </div>
-    </section>
-
-    <!-- Gestión Normativa Section (Segundo) -->
-    <section id="gestion-normativa" class="section bg-light">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Seguridad Jurídica</span>
-                <h2>Gestión Normativa</h2>
-                <p>¿Para qué regularizar? Las ampliaciones no declaradas no existen para el mercado legal. Descubre por
-                    qué es vital regularizar tu propiedad con expertos.</p>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="icon-wrapper"><i data-lucide="trending-up"></i></div>
-                    <h3>Valor Real y Plusvalía</h3>
-                    <p>Integras formalmente los metros cuadrados al valor de tu propiedad, asegurando que la tasación
-                        bancaria refleje la realidad de tu inversión.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="icon-wrapper"><i data-lucide="landmark"></i></div>
-                    <h3>Financiamiento y Créditos</h3>
-                    <p>La realidad física de la propiedad debe coincidir con los registros para ser aceptada como
-                        garantía en créditos hipotecarios o generales.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="icon-wrapper"><i data-lucide="shield-check"></i></div>
-                    <h3>Cobertura de Seguros</h3>
-                    <p>Las aseguradoras pueden rechazar pagos si hay áreas no declaradas. Regularizar asegura que tu
-                        patrimonio esté protegido ante siniestros.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="icon-wrapper"><i data-lucide="store"></i></div>
-                    <h3>Patentes Comerciales</h3>
-                    <p>Es obligatorio contar con la Recepción Definitiva. Sin ella, no es posible obtener patente para
-                        oficinas o locales comerciales.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="icon-wrapper"><i data-lucide="scale"></i></div>
-                    <h3>Cumplimiento Legal</h3>
-                    <p>Evita el riesgo de sanciones ante inspecciones de la DOM. Previene multas elevadas o decretos de
-                        demolición garantizando seguridad jurídica.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Proyectos Destacados Section -->
-    <section id="proyectos" class="section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Portafolio</span>
-                <h2>Proyectos</h2>
-                <p>Conoce la calidad de nuestro trabajo a través de imágenes reales de proyectos de arquitectura textil
-                    y regularización.</p>
-            </div>
-
-            <div class="gallery-grid">
-                <div class="project-card" data-project="Colegio Mayflower Lo Barnechea" role="button" tabindex="0"
-                    aria-label="Ver galería de Colegio Mayflower Lo Barnechea">
-                    <div class="project-card-img-wrapper">
-                        <img src="./assets/img/Colegio Mayflower Lo Barnechea/default.jpg"
-                            alt="Colegio Mayflower Lo Barnechea" loading="lazy">
-                        <div class="project-card-overlay">
-                            <span class="project-badge"><i data-lucide="images"></i> 3 Fotos</span>
-                            <div class="project-card-info">
-                                <h3>Colegio Mayflower</h3>
-                                <p>Lo Barnechea, RM</p>
-                            </div>
-                            <div class="project-card-action">
-                                <span class="project-btn"><i data-lucide="maximize-2"></i> Ver Galería</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card" data-project="Domo El Colorado Farellones" role="button" tabindex="0"
-                    aria-label="Ver galería de Domo El Colorado Farellones">
-                    <div class="project-card-img-wrapper">
-                        <img src="./assets/img/Domo El Colorado Farellones/default.jpg"
-                            alt="Domo El Colorado Farellones" loading="lazy">
-                        <div class="project-card-overlay">
-                            <span class="project-badge"><i data-lucide="images"></i> 2 Fotos</span>
-                            <div class="project-card-info">
-                                <h3>Domo El Colorado</h3>
-                                <p>Farellones, RM</p>
-                            </div>
-                            <div class="project-card-action">
-                                <span class="project-btn"><i data-lucide="maximize-2"></i> Ver Galería</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card" data-project="Hospital de Carabineros (HOSCAR)" role="button" tabindex="0"
-                    aria-label="Ver galería de Hospital de Carabineros (HOSCAR)">
-                    <div class="project-card-img-wrapper">
-                        <img src="./assets/img/Hospital de Carabineros (HOSCAR)/default.jpg"
-                            alt="Hospital de Carabineros (HOSCAR)" loading="lazy">
-                        <div class="project-card-overlay">
-                            <span class="project-badge"><i data-lucide="images"></i> 2 Fotos</span>
-                            <div class="project-card-info">
-                                <h3>Hospital de Carabineros</h3>
-                                <p>HOSCAR, RM</p>
-                            </div>
-                            <div class="project-card-action">
-                                <span class="project-btn"><i data-lucide="maximize-2"></i> Ver Galería</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card" data-project="Otros Proyectos" role="button" tabindex="0"
-                    aria-label="Ver galería de Otros Proyectos">
-                    <div class="project-card-img-wrapper">
-                        <img src="./assets/img/Otros Proyectos/work08.jpg" alt="Otros Proyectos" loading="lazy">
-                        <div class="project-card-overlay">
-                            <span class="project-badge"><i data-lucide="images"></i> 2 Fotos</span>
-                            <div class="project-card-info">
-                                <h3>Otros Proyectos</h3>
-                                <p>Experiencias BIPO</p>
-                            </div>
-                            <div class="project-card-action">
-                                <span class="project-btn"><i data-lucide="maximize-2"></i> Ver Galería</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Video Banner Section (Último Proyecto Destacado) -->
-    <section class="video-banner">
-        <div class="video-overlay"></div>
-        <video autoplay muted loop playsinline class="bg-video">
-            <source src="./assets/vid/vid01.mp4" type="video/mp4">
-        </video>
-        <div class="video-content container">
-            <span class="section-tag video-tag">Proyecto Destacado</span>
-            <h2>Azotea Zañartu Ñuñoa - 2024</h2>
-            <div class="play-btn-wrapper">
-                <button class="video-play-btn" id="open-lightbox" aria-label="Ver video a pantalla completa">
-                    <i data-lucide="play"></i>
-                </button>
-                <span class="play-btn-label">Ver Video Completo</span>
-            </div>
-
-            <!-- Project Specs Card (Ficha Técnica del Proyecto) -->
-            <div class="project-specs-card">
-                <div class="spec-item">
-                    <div class="spec-icon"><i data-lucide="map-pin"></i></div>
-                    <div class="spec-text">
-                        <span class="spec-label">Ubicación</span>
-                        <span class="spec-value">Ñuñoa, RM</span>
-                    </div>
-                </div>
-                <div class="spec-item">
-                    <div class="spec-icon"><i data-lucide="layers"></i></div>
-                    <div class="spec-text">
-                        <span class="spec-label">Tipo</span>
-                        <span class="spec-value">Tensoestructura</span>
-                    </div>
-                </div>
-                <div class="spec-item">
-                    <div class="spec-icon"><i data-lucide="activity"></i></div>
-                    <div class="spec-text">
-                        <span class="spec-label">Membrana</span>
-                        <span class="spec-value">Tipo 1</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Video Lightbox Modal -->
-    <div id="video-lightbox" class="lightbox-modal" aria-hidden="true" role="dialog">
-        <button class="lightbox-close" id="close-lightbox" aria-label="Cerrar reproductor">&times;</button>
-        <div class="lightbox-content">
-            <video id="lightbox-video" controls playsinline>
-                <source src="./assets/vid/vid01.mp4" type="video/mp4">
-                Tu navegador no soporta la reproducción de video.
-            </video>
-        </div>
+    <div>
+      <dl class="ne">
+        <div><dt>Para vender mejor</dt><dd>Los metros cuadrados entran formalmente al valor de la propiedad y la tasación refleja lo que de verdad hay.</dd></div>
+        <div><dt>Para pedir un crédito</dt><dd>Para aceptarla como garantía, lo construido debe coincidir con los registros.</dd></div>
+        <div><dt>Para que el seguro responda</dt><dd>Las aseguradoras pueden rechazar pagos si hay áreas no declaradas.</dd></div>
+        <div><dt>Para abrir un local u oficina</dt><dd>La patente comercial exige contar con recepción definitiva.</dd></div>
+        <div><dt>Para evitar sanciones</dt><dd>Previene multas y órdenes de demolición ante una inspección de la DOM.</dd></div>
+      </dl>
     </div>
+  </div>
 
-    <!-- Project Gallery Lightbox Carousel Modal -->
-    <div id="gallery-lightbox" class="gallery-modal" aria-hidden="true" role="dialog">
-        <button class="gallery-modal-close" id="close-gallery" aria-label="Cerrar galería">&times;</button>
+  <h3 class="sub">¿Qué trámite te toca?</h3>
+  <dl class="cam">
+    <div><dt>Voy a construir</dt><dd>Permiso de edificación de obra nueva. Se pide antes de partir y, al terminar, se cierra con la recepción definitiva.</dd></div>
+    <div><dt>Construí mi casa sin permiso</dt><dd>Se regulariza la vivienda completa, por la vía normal o por la Ley del Mono si cumple los requisitos.</dd></div>
+    <div><dt>Amplié una casa que ya estaba en regla</dt><dd>Permiso y recepción de la ampliación. La vivienda social tiene su propio camino.</dd></div>
+    <div><dt>Mi casa es anterior a 1959</dt><dd>Tiene un trámite especial. Hay que acreditar la época con un documento.</dd></div>
+    <div><dt>Estoy en zona rural</dt><dd>Además de la DOM, suele hacer falta el proyecto de agua potable y alcantarillado particular, que aprueba la Seremi de Salud.</dd></div>
+    <div><dt>Quiero dividir o unir terrenos</dt><dd>Subdivisión o fusión predial, para predios en zona urbana.</dd></div>
+  </dl>
 
-        <div class="gallery-modal-wrapper">
-            <!-- Modal Header -->
-            <div class="gallery-modal-header">
-                <div class="gallery-modal-title">
-                    <h3 id="gallery-project-title">Nombre del Proyecto</h3>
-                    <span id="gallery-counter" class="gallery-counter">1 / 3</span>
-                </div>
-            </div>
+  <div class="mono" id="ley-del-mono">
+    <h3>Ley del Mono: qué rige hoy y qué cambia con la 2.0</h3>
+    <p>Es el nombre popular de la Ley 20.898, un trámite simplificado que entrega en un solo paso el permiso y la recepción de viviendas construidas sin ellos.</p>
+    <table>
+      <thead><tr><th scope="col"><span class="oc">Requisito</span></th><th scope="col">Hoy</th><th scope="col">Ley del Mono 2.0</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Estado</th><td>Vigente</td><td>Aprobada por el Congreso el 1 de diciembre de 2026. Aún no rige: falta su publicación en el Diario Oficial</td></tr>
+        <tr><th scope="row">Construida antes del</th><td>4 de febrero de 2016</td><td><b>28 de noviembre de 2025</b></td></tr>
+        <tr><th scope="row">Superficie</th><td>Hasta 90 m², o hasta 140 m² según avalúo</td><td><b>Hasta 120 m², o hasta 180 m²</b> en un segundo tramo</td></tr>
+        <tr><th scope="row">Avalúo fiscal</th><td>Hasta 1.000 UF, o 2.000 UF en el tramo de 140 m²</td><td><b>Hasta 2.000 UF</b></td></tr>
+        <tr><th scope="row">Plazo para ingresar</th><td>31 de diciembre de 2027</td><td><b>31 de diciembre de 2029</b></td></tr>
+      </tbody>
+    </table>
+    <p>No es automática. La vivienda no puede estar en zona de riesgo ni en terreno de utilidad pública, y debe cumplir condiciones de habitabilidad y seguridad. Si no calza, queda la vía normal.</p>
+    <p class="fu">Información al 16 de diciembre de 2026. Fuentes: <a href="https://www.camara.cl/cms/despachan-ampliacion-de-ley-del-mono/">Cámara de Diputadas y Diputados</a> y <a href="https://www.bcn.cl/leychile/navegar?idLey=20898">Ley 20.898 en la Biblioteca del Congreso</a>.</p>
+  </div>
 
-            <!-- Modal Stage / Main Image -->
-            <div class="gallery-modal-stage">
-                <button class="gallery-nav-btn prev" id="gallery-prev" aria-label="Imagen anterior">
-                    <i data-lucide="chevron-left"></i>
-                </button>
+  <h3 class="sub">Cuatro palabras que vas a escuchar</h3>
+  <dl class="cam cu">
+    <div><dt>Permiso de edificación</dt><dd>La autorización de la DOM para construir.</dd></div>
+    <div><dt>Recepción definitiva</dt><dd>La DOM confirma que lo construido coincide con lo aprobado y puede usarse.</dd></div>
+    <div><dt>Avalúo fiscal</dt><dd>El valor que le asigna el SII a tu propiedad. No es el precio de venta.</dd></div>
+    <div><dt>Informaciones previas</dt><dd>Certificado de la DOM que dice qué normas aplican a tu terreno.</dd></div>
+  </dl>
+  <a class="btn full" href="#contacto">Consultar mi caso</a>
+</div></section>
+<style>
+#contacto{background:var(--hormigon);padding:clamp(64px,9vw,112px) 0}
+#contacto .ct{margin-bottom:36px}
+.polos{display:grid;grid-template-columns:1fr 1fr}
+.polos a{display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:clamp(24px,4vw,48px);color:#fff;text-decoration:none;min-height:280px}
+.polos a:first-child{background:#fff;color:#26282a}.polos a:last-child{background:#26282a}
+.polos b{font:900 clamp(23px,2.7vw,34px)/1.15 var(--negra);font-synthesis:none}
+.polos span{font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.polos a:hover span{text-decoration-thickness:3px}
+@media(max-width:700px){.polos{grid-template-columns:1fr}.polos a{min-height:210px}}
+footer{background:#fff;color:#26282a;padding:clamp(40px,6vw,72px) 0 32px}
+footer .w{display:grid;grid-template-columns:auto 1fr 1fr;gap:clamp(24px,5vw,80px);align-items:start}
+footer img{width:260px}
+footer ul{list-style:none;margin:0;padding:0}footer li a,footer li{line-height:2.1}
+footer small{grid-column:1/-1;font-size:14px;color:#4b4e51}
+@media(max-width:700px){footer .w{grid-template-columns:1fr}}
+</style>
+<section id="contacto"><div class="w">
+  <div class="ct"><h2>Cuéntanos qué tienes en mente</h2><p>Detrás de Bipotaller hay un equipo de arquitectura y diseño que acompaña cada proyecto desde el primer trazo hasta la obra.</p></div>
+  <div class="polos">
+    <a href="https://wa.me/56954096804?text=Hola%20Bipotaller%2C%20quiero%20cotizar%20una%20cubierta%20textil."><b>Quiero cubrir un espacio</b><span>WhatsApp +56 9 5409 6804</span></a>
+    <a href="https://wa.me/56965824228?text=Hola%20Bipotaller%2C%20quiero%20consultar%20por%20un%20permiso%2C%20una%20regularizaci%C3%B3n%20u%20otro%20proyecto."><b>Permisos, regularización y otros proyectos</b><span>WhatsApp +56 9 6582 4228</span></a>
+  </div>
+</div></section>
+</main>
+<footer><div class="w">
+  <img src="img/logo.png" width="1034" height="309" alt="Bipotaller">
+  <ul><li>María Pinto, Región Metropolitana, Chile</li><li>Cubiertas textiles: <a href="tel:+56954096804">+56 9 5409 6804</a></li><li>Permisos y otros proyectos: <a href="tel:+56965824228">+56 9 6582 4228</a></li><li><a href="mailto:info@bipotaller.cl">info@bipotaller.cl</a></li></ul>
+  <ul><li><a href="https://www.instagram.com/bipotaller">Instagram</a></li><li><a href="https://www.facebook.com/bipotaller">Facebook</a></li></ul>
+  <small>© 2026 Bipotaller. Todos los derechos reservados.</small>
+</div></footer>
 
-                <div class="gallery-image-container">
-                    <img id="gallery-current-img" src="" alt="Vista previa del proyecto">
-                </div>
-
-                <button class="gallery-nav-btn next" id="gallery-next" aria-label="Imagen siguiente">
-                    <i data-lucide="chevron-right"></i>
-                </button>
-            </div>
-
-            <!-- Modal Thumbnails Strip -->
-            <div class="gallery-thumbnails-strip" id="gallery-thumbnails">
-                <!-- Dynamically generated thumbnails -->
-            </div>
-        </div>
-    </div>
-
-    <!-- CTA Contact & Redes Sociales -->
-    <section id="contacto" class="section bg-primary text-white">
-        <div class="container cta-container">
-            <h2>¿Listo para empezar tu proyecto?</h2>
-            <p>Contáctanos directamente por cualquiera de nuestros canales.</p>
-            <div class="cta-buttons">
-                <a href="https://wa.me/56965824228" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-outline-white"><i data-lucide="message-circle"></i> Chat WhatsApp</a>
-            </div>
-
-            <div class="cta-social-container">
-                <p class="cta-social-heading">Síguenos y conversemos en nuestras redes:</p>
-                <div class="cta-social-badges">
-                    <a href="https://www.instagram.com/bipotaller" target="_blank" rel="noopener noreferrer"
-                        class="social-badge instagram">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-                        </svg>
-                        <span>Instagram @bipotaller</span>
-                    </a>
-                    <a href="https://www.facebook.com/bipotaller" target="_blank" rel="noopener noreferrer"
-                        class="social-badge facebook">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                        </svg>
-                        <span>Facebook Bipotaller</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <img src="./assets/logo.jpg" alt="Bipotaller Logo" class="footer-logo">
-                    <p>Entre la libertad de la forma y el rigor de la norma.</p>
-                </div>
-                <div class="footer-contact">
-                    <h4>Contacto</h4>
-                    <ul>
-                        <li><i data-lucide="map-pin"></i> María Pinto. RM. Chile</li>
-                        <li><i data-lucide="mail"></i> <a href="mailto:info@bipotaller.cl">info@bipotaller.cl</a></li>
-                        <li><i data-lucide="phone"></i> <a href="tel:+56965824228">+56 9 65824228</a></li>
-                    </ul>
-                </div>
-                <div class="footer-social">
-                    <h4>Redes Sociales</h4>
-                    <p class="footer-social-desc">Descubre nuestras últimas obras e historias:</p>
-                    <div class="social-links">
-                        <a href="https://www.instagram.com/bipotaller" target="_blank" rel="noopener noreferrer"
-                            aria-label="Instagram" class="social-link instagram" title="Instagram">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-                            </svg>
-                            <span class="social-name">Instagram</span>
-                        </a>
-                        <a href="https://www.facebook.com/bipotaller" target="_blank" rel="noopener noreferrer"
-                            aria-label="Facebook" class="social-link facebook" title="Facebook">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                            </svg>
-                            <span class="social-name">Facebook</span>
-                        </a>
-                        <a href="https://wa.me/56965824228" target="_blank" rel="noopener noreferrer"
-                            aria-label="WhatsApp" class="social-link whatsapp" title="WhatsApp">
-                            <i data-lucide="message-circle"></i>
-                            <span class="social-name">WhatsApp</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Bipotaller. Todos los derechos reservados.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="./main.js"></script>
+<script>
+{
+// Para agregar una obra: suma una entrada aquí. Cada foto es [archivo, ancho/alto, descripción].
+const codelco=[['codelco-4',1.333,'Montaje de los arcos de acero con elevador y grúa'],['codelco-2',1.778,'La membrana se instala con grúa sobre el domo'],['codelco-3',1,'Interior del comedor terminado, con mesas blancas bajo la membrana']];
+const pasos=[['zanartu-1','9 de mayo','Se fabrican las cerchas en el taller','Cercha triangular de acero en el taller'],['zanartu-2','31 de mayo','Se arma el marco sobre el edificio','Montaje del marco de cerchas en la azotea'],['zanartu-3','27 de junio','Se extiende la membrana','Membrana blanca extendida antes de tensar'],['zanartu-4','29 de junio','Se tensa hasta quedar plana','Dos personas sobre la membrana tensada, con la cordillera al fondo'],['zanartu-5','1 de julio','Lista','Las dos cubiertas terminadas vistas desde abajo']];
+const obras=[
+ [{t:'Colegio Mayflower',l:'Lo Barnechea',d:'Cubierta con solo cuatro apoyos. Su forma evacúa la lluvia y evita que se acumule nieve. Diseño, fabricación e instalación.',f:[['mayflower-1',.75,'Vela de membrana sobre el patio, vista desde abajo'],['mayflower-4',.75,'Montaje de una esquina de la vela con andamio'],['mayflower-2',.75,'La vela vista desde el corredor del segundo piso'],['mayflower-3',.75,'La cubierta instalada sobre el acceso']]}],
+ [{t:'Hospital de Carabineros',l:'HOSCAR, Providencia',d:'Zona de descanso bajo arcos blancos. Diseño, arquitectura y supervisión en obra.',f:[['hoscar-1',1.333,'Patio con bancas bajo la cubierta de arcos blancos'],['hoscar-2',.75,'Las cubiertas entre los pabellones rojos'],['hoscar-3',.75,'Acceso al patio cubierto, junto al edificio del hospital']]}],
+ [{t:'Acero y mobiliario',l:'Otros trabajos',d:'Escalera curva fabricada en acero y barra iluminada con estantería de acero y madera.',f:[['escalera',.815,'Escalera curva de acero en un galpón'],['barra',.75,'Barra iluminada con estantería de madera y acero']]}]
+];
+// Experiencia del equipo en empresas del rubro
+const exp=[
+ [{t:'Domo El Colorado',l:'Farellones, Lo Barnechea',d:'Domo geodésico de temporada en alta montaña, con tela impresa. Rol: diseño, gestión de producción y supervisión de montaje.',f:[['colorado-1',1.5,'Esquiadores frente al domo blanco en la nieve'],['colorado-2',1.5,'El domo en la ladera del centro de esquí, bajo la cordillera'],['colorado-3',1.5,'El domo con público en temporada de nieve']]}],
+ [{t:'Estadio Municipal de Conchalí',l:'Conchalí',d:'Cubierta de graderías. Rol: diseño de la membrana a partir de estructuras estereométricas y supervisión en obra.',f:[['conchali',4.688,'Graderías del estadio de Conchalí bajo una fila de membranas']]}],
+ [{t:'Comedor Colegio Pedro de Valdivia',l:'Quilín, Peñalolén',d:'Dos medios domos unidos por una gran tensoestructura central. Rol: diseño, arquitectura y jefatura de obra.',f:[['valdivia-1',1.778,'Interior del comedor con sus arcos y el domo al fondo'],['valdivia-2',1.778,'Exterior del domo blanco entre árboles']]},
+  {t:'Storbox',l:'Colina',d:'Espacio de ocio en la entrada del casino. Rol: diseño, arquitectura y jefatura de obra.',f:[['storbox',1.338,'Tensoestructura apoyada en mástiles inclinados frente a una bodega']]}],
+ [{t:'Corona Sunset',l:'Hacienda Santa Martina, Lo Barnechea',d:'Domos transparentes unidos por una tensoestructura, para un evento. Rol: diseño y supervisión de fabricación e instalación.',f:[['corona-1',.75,'Los domos al atardecer, con público y luces'],['corona-2',1.333,'Los dos domos transparentes en montaje'],['corona-3',.75,'Interior del domo transparente con el escenario']]}]
+];
+const $=i=>document.getElementById(i),fotos=[];
+const foto=(x,t)=>{fotos.push([x[0],x[2],t]);return `<button class="foto" style="--a:${x[1]}" data-n="${fotos.length-1}" aria-label="Ampliar: ${x[2]}"><img src="img/${x[0]}.jpg" loading="lazy" alt="${x[2]}"></button>`};
+$('paso').innerHTML=pasos.map(x=>`<li>${foto([x[0],.75,x[3]],'Azotea Zañartu')}<time>${x[1]}</time><span>${x[2]}</span></li>`).join('');
+const filas=(l,ig)=>l.map((fila,k)=>'<div class="fila">'+fila.map(o=>`<figure class="ob" style="--r:${o.f.reduce((s,x)=>s+x[1],0)}"><div class="f${o.f.length>3?' cua':''}">${o.f.map(x=>foto(x,o.t)).join('')}</div><figcaption><b>${o.t}</b>${o.l}<p>${o.d}</p></figcaption></figure>`).join('')+(ig&&k===l.length-1?'<div class="mas"><h3>Nuestras últimas obras e historias están en Instagram</h3><a class="btn full" href="https://www.instagram.com/bipotaller">Ver @bipotaller</a></div>':'')+'</div>').join('');
+$('gal').innerHTML=filas(obras,1);
+$('cofo').innerHTML=codelco.map(x=>foto(x,'Comedores Codelco')).join('');
+$('exp').innerHTML=filas(exp,0);
+const v=$('visor'),car=$('car');let n=0;
+car.innerHTML=fotos.map(f=>`<img src="img/${f[0]}.jpg" loading="lazy" alt="${f[1]}">`).join('');
+const cap=()=>{$('cap').textContent=`${fotos[n][2]}, foto ${n+1} de ${fotos.length}`};
+const ir=(i,b='smooth')=>{n=(i+fotos.length)%fotos.length;car.scrollTo({left:n*car.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':b});cap()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){v.showModal();ir(+b.dataset.n,'instant')}});
+car.addEventListener('scrollend',()=>{n=Math.round(car.scrollLeft/car.clientWidth);cap()});
+$('ant').onclick=()=>ir(n-1);$('sig').onclick=()=>ir(n+1);$('cer').onclick=()=>v.close();
+v.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();ir(n+(e.key==='ArrowRight'?1:-1))}});
+const est={amp:['Casa con recepción final','Ampliación sin permiso','No declarada','La casa está en regla, pero lo que se construyó después no figura ante la DOM.'],
+ todo:['Casa sin permiso','Ampliación sin permiso','No declarada','Nada de lo construido figura ante la DOM. Se puede regularizar la vivienda completa, no solo la ampliación.'],
+ ok:['Casa con recepción final','Ampliación regularizada','Declarada','Los planos coinciden con lo construido y toda la superficie queda reconocida.']};
+document.querySelector('.sw').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const k=b.dataset.e,t=est[k];
+ $('plano').classList.toggle('ok',k==='ok');$('plano').classList.toggle('todo',k==='todo');$('fo').style.display=k==='ok'?'none':'';
+ for(const x of document.querySelectorAll('[data-e]'))x.ariaPressed=x===b;
+ ['tc','te','ta','msg'].forEach((id,n)=>$(id).textContent=t[n])});
+}
+</script>
 </body>
-
 </html>
