@@ -39,10 +39,10 @@ p{margin:0;max-width:62ch}img{display:block;width:100%;height:auto}a{color:inher
 <style>
 header{position:sticky;top:0;z-index:5;background:#fff;color:#26282a;border-bottom:1px solid #c9cac8}
 header .w{display:flex;align-items:center;gap:28px;height:72px}
-.logo{margin-right:auto}.logo img{width:auto;height:54px}
+.logo{margin-right:auto}.logo,.lp{display:flex;align-items:center;gap:14px}.lc{width:60px;height:60px;flex:none}.lt{width:auto;height:14px}.lp .lc{width:96px;height:96px}.lp .lt{height:22px}.lp{gap:22px}
 header nav{display:flex;gap:28px}header nav a{text-decoration:none;font-weight:500;padding:11px 0}
 header nav a:hover{text-decoration:underline;text-underline-offset:6px}
-@media(max-width:860px){html{scroll-padding-top:112px}header .w{flex-wrap:wrap;height:auto;padding-top:10px;gap:0 16px}header .btn{padding:8px 14px;min-height:44px;font-size:15px}header nav{order:3;width:100%;justify-content:space-between;font-size:15px;gap:12px}}
+@media(max-width:860px){html{scroll-padding-top:112px}.logo .lc{width:52px;height:52px}.logo{gap:8px}.logo .lt{height:12px}header .w{flex-wrap:wrap;height:auto;padding-top:10px;gap:0 8px}header .btn{padding:8px 12px;min-height:44px;font-size:15px}header nav{order:3;width:100%;justify-content:space-between;font-size:15px;gap:12px}}
 .hero{background:var(--hormigon)}
 .hero .w{padding-block:clamp(26px,3vw,44px);display:grid;grid-template-columns:1fr auto;gap:24px clamp(28px,5vw,72px);align-items:center}
 h1{font:400 clamp(23px,2.7vw,38px)/1.32 Arial,Helvetica,sans-serif;letter-spacing:-.01em;max-width:34em;text-wrap:pretty}
@@ -52,7 +52,7 @@ h1{font:400 clamp(23px,2.7vw,38px)/1.32 Arial,Helvetica,sans-serif;letter-spacin
 @media(max-width:860px){.hero .w{grid-template-columns:1fr}}
 </style>
 <header><div class="w">
-  <a class="logo" href="#inicio" aria-label="Bipotaller, inicio"><img src="img/logo.png" width="1034" height="309" alt="Bipotaller"></a>
+  <a class="logo" href="#inicio" aria-label="Bipotaller, inicio"><img class="lc" src="img/logo-circulo.svg" width="60" height="60" alt=""><img class="lt" src="img/logo-texto.png" width="648" height="69" alt="Bipotaller"></a>
   <nav aria-label="Principal"><a href="#textil">Textil</a><a href="#obras">Obras</a><a href="#experiencia">Experiencia</a><a href="#normativa">Permisos</a></nav>
   <a class="btn" style="background:#26282a;color:#fff;border-color:#26282a" href="#contacto">Conversemos</a>
 </div></header>
@@ -318,7 +318,7 @@ button.foto img{height:100%;object-fit:cover;transition:transform .5s}button.fot
 @media(max-width:700px){.polos{grid-template-columns:1fr}.polos a{min-height:210px}}
 footer{background:#fff;color:#26282a;padding:clamp(40px,6vw,72px) 0 32px}
 footer .w{display:grid;grid-template-columns:auto 1fr 1fr;gap:clamp(24px,5vw,80px);align-items:start}
-footer img{width:260px}
+
 footer ul{list-style:none;margin:0;padding:0}footer li a,footer li{line-height:2.1}
 footer small{grid-column:1/-1;font-size:14px;color:#4b4e51}
 @media(max-width:700px){footer .w{grid-template-columns:1fr}}
@@ -332,7 +332,7 @@ footer small{grid-column:1/-1;font-size:14px;color:#4b4e51}
 </div></section>
 </main>
 <footer><div class="w">
-  <img src="img/logo.png" width="1034" height="309" alt="Bipotaller">
+  <div class="lp"><img class="lc" src="img/logo-circulo.svg" width="60" height="60" alt=""><img class="lt" src="img/logo-texto.png" width="648" height="69" alt="Bipotaller"></div>
   <ul><li>María Pinto, Región Metropolitana, Chile</li><li>Cubiertas textiles: <a href="tel:+56954096804">+56 9 5409 6804</a></li><li>Permisos y otros proyectos: <a href="tel:+56965824228">+56 9 6582 4228</a></li><li><a href="mailto:info@bipotaller.cl">info@bipotaller.cl</a></li></ul>
   <ul><li><a href="https://www.instagram.com/bipotaller">Instagram</a></li><li><a href="https://www.facebook.com/bipotaller">Facebook</a></li></ul>
   <small>© 2026 Bipotaller. Todos los derechos reservados.</small>
