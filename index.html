@@ -73,7 +73,7 @@ h1{font:400 clamp(23px,2.7vw,38px)/1.32 Arial,Helvetica,sans-serif;letter-spacin
 .tx{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,5vw,72px);align-items:center}
 .tx p{margin-top:22px;color:var(--soft);font-size:18px}
 .tx .btn{margin-top:30px}
-.tx img{aspect-ratio:1/1;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.tx img{width:100%;height:auto}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px);margin:clamp(40px,6vw,72px) 0 0}
 .facts dt{font:900 22px/1.15 var(--negra);font-synthesis:none}.facts dd{margin:8px 0 0;color:var(--soft)}
 .dias{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(48px,7vw,96px)}
@@ -88,10 +88,10 @@ h1{font:400 clamp(23px,2.7vw,38px)/1.32 Arial,Helvetica,sans-serif;letter-spacin
       <p>Cubrimos patios, terrazas, canchas y locales con estructuras de acero y membranas de alta resistencia. Es una alternativa liviana a la construcción tradicional, rápida de instalar y capaz de salvar grandes áreas.</p>
       <p>Y si el lugar cambia, la estructura también: se desmonta o se traslada.</p>
       <a class="btn neg" href="#contacto">Cotizar una cubierta</a></div>
-    <img src="img/vela.jpg" width="1400" height="1400" loading="lazy" alt="Vela de membrana clara tensada sobre el patio del Colegio Mayflower">
+    <img src="img/textil.jpg" width="1463" height="1600" loading="lazy" alt="Dos membranas blancas tensadas en marcos de cerchas negras, vistas desde abajo contra un cielo azul con nubes">
   </div>
   <div class="dias">
-    <img src="img/detalle.jpg" width="1200" height="900" loading="lazy" alt="Esquina de una membrana blanca con su placa de acero apernada y los cables de borde">
+    <img src="img/detalle-placa.jpg" width="1400" height="1050" loading="lazy" alt="Esquina de una membrana blanca con su placa de acero apernada y los cables de borde">
     <div><h3>Todo se juega en la esquina</h3><p>Cada punta lleva una placa de acero apernada que recibe la membrana y los cables de borde. Ahí se concentra la fuerza que mantiene el techo firme y sin arrugas.</p></div>
     
   </div>
@@ -344,7 +344,7 @@ footer small{grid-column:1/-1;font-size:14px;color:#4b4e51}
 const codelco=[['codelco-4',1.333,'Montaje de los arcos de acero con elevador y grúa'],['codelco-2',1.778,'La membrana se instala con grúa sobre el domo'],['codelco-3',1,'Interior del comedor terminado, con mesas blancas bajo la membrana']];
 const pasos=[['zanartu-1','9 de mayo','Se fabrican las cerchas en el taller','Cercha triangular de acero en el taller'],['zanartu-2','31 de mayo','Se arma el marco sobre el edificio','Montaje del marco de cerchas en la azotea'],['zanartu-3','27 de junio','Se extiende la membrana','Membrana blanca extendida antes de tensar'],['zanartu-4','29 de junio','Se tensa hasta quedar plana','Dos personas sobre la membrana tensada, con la cordillera al fondo'],['zanartu-5','1 de julio','Lista','Las dos cubiertas terminadas vistas desde abajo']];
 const obras=[
- [{t:'Colegio Mayflower',l:'Lo Barnechea',d:'Cubierta con solo cuatro apoyos. Su forma evacúa la lluvia y evita que se acumule nieve. Diseño, fabricación e instalación.',f:[['mayflower-1',.75,'Vela de membrana sobre el patio, vista desde abajo'],['mayflower-4',.75,'Montaje de una esquina de la vela con andamio'],['mayflower-2',.75,'La vela vista desde el corredor del segundo piso'],['mayflower-3',.75,'La cubierta instalada sobre el acceso']]}],
+ [{t:'Colegio Mayflower',l:'Lo Barnechea',d:'Cubierta con solo cuatro apoyos. Su forma evacúa la lluvia y evita que se acumule nieve. Diseño, fabricación e instalación.',f:[['mayflower-4',.75,'Montaje de una esquina de la vela con andamio'],['mayflower-2',.75,'La vela vista desde el corredor del segundo piso'],['mayflower-3',.75,'La cubierta instalada sobre el acceso']]}],
  [{t:'Hospital de Carabineros',l:'HOSCAR, Providencia',d:'Zona de descanso bajo arcos blancos. Diseño, arquitectura y supervisión en obra.',f:[['hoscar-1',1.333,'Patio con bancas bajo la cubierta de arcos blancos'],['hoscar-2',.75,'Las cubiertas entre los pabellones rojos'],['hoscar-3',.75,'Acceso al patio cubierto, junto al edificio del hospital']]}],
  [{t:'Acero y mobiliario',l:'Otros trabajos',d:'Escalera curva fabricada en acero y barra iluminada con estantería de acero y madera.',f:[['escalera',.815,'Escalera curva de acero en un galpón'],['barra',.75,'Barra iluminada con estantería de madera y acero']]}]
 ];
